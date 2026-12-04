@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json.schemastore.org/electron-builder.json",
+  "appId": "com.sherifgarments.pos",
+  "productName": "Sherif Garments",
+  "copyright": "Copyright © 2026 Sherif Garments",
+  "electronVersion": "42.11.15",
+  "npmRebuild": false,
+  "directories": {
+    "app": "electron",
+    "output": "release"
+  },
+  "asar": true,
+  "files": [
+    "**/*",
+    "!assets/*.iconset"
+  ],
+  "extraResources": [
+    {
+      "from": "dist-server",
+      "to": "server",
+      "filter": ["**/*"]
+    },
+    {
+      "from": "dist",
+      "to": "server/dist",
+      "filter": ["**/*"]
+    }
+  ],
+  "mac": {
+    "identity": null,
+    "target": ["dmg", "zip"],
+    "icon": "electron/assets/icon.icns",
+    "category": "public.app-category.business"
+  },
+  "dmg": {
+    "title": "Sherif Garments"
+  },
+  "win": {
+    "target": ["portable", "nsis"],
+    "icon": "electron/assets/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "warningsAsErrors": false
+  },
+  "linux": {
+    "target": ["AppImage", "deb"],
+    "category": "Office"
+  }
+}

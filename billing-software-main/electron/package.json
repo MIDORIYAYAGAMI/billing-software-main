@@ -1,0 +1,10 @@
+{
+  "name": "sherif-garments",
+  "version": "1.0.0",
+  "description": "Sherif Garments Billing & Inventory Desktop Client",
+  "main": "main.cjs",
+  "author": "Sherif Garments",
+  "devDependencies": {
+    "electron": "42.11.15"
+  }
+}

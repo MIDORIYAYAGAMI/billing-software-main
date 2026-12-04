@@ -1,0 +1,86 @@
+
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Sherif Garments - Billing &amp; Inventory System</title>
+      <link rel="icon" type="image/png" href="/favicon.png" />
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,300..800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" />
+      <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
+    <script>
+      (function() {
+        try {
+          var sn = localStorage.getItem('pos_shop_name');
+          if (!sn) {
+            var raw = localStorage.getItem('shopDetails');
+            if (raw) {
+              var p = JSON.parse(raw);
+              if (p && p.name) sn = p.name;
+            }
+          }
+          if (sn) document.title = sn + ' - Retail POS & Inventory System';
+        } catch (e) {}
+        try {
+          var savedTheme = null;
+          try {
+            savedTheme = localStorage.getItem('theme') || localStorage.getItem('nexusflow_theme');
+          } catch (e) {}
+
+          var validThemes = ['system', 'light', 'dark'];
+          if (!savedTheme || validThemes.indexOf(savedTheme) === -1) {
+            savedTheme = null;
+          }
+
+          var legacyDark = null;
+          try {
+            legacyDark = localStorage.getItem('darkMode');
+          } catch (e) {}
+
+          var parsedLegacy = null;
+          if (legacyDark !== null) {
+            try {
+              parsedLegacy = JSON.parse(legacyDark);
+            } catch (e) {
+              parsedLegacy = null;
+            }
+          }
+
+          var theme = savedTheme;
+          if (!theme) {
+            if (typeof parsedLegacy === 'boolean') {
+              theme = parsedLegacy ? 'dark' : 'light';
+            } else {
+              theme = 'system';
+            }
+          }
+
+          var resolvedTheme = theme;
+          if (theme === 'system') {
+            resolvedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+
+          if (resolvedTheme !== 'dark' && resolvedTheme !== 'light') {
+            resolvedTheme = 'light';
+          }
+
+          var docEl = document.documentElement;
+          docEl.classList.remove('dark', 'light');
+          docEl.classList.add(resolvedTheme);
+          docEl.setAttribute('data-theme', resolvedTheme);
+          docEl.style.colorScheme = resolvedTheme;
+        } catch (e) {}
+      })();
+    </script>
+    </head>
+
+    <body>
+      <div id="root"></div>
+      <script type="module" src="/src/main.tsx"></script>
+    </body>
+  </html>
+
+  
